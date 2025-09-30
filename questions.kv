@@ -1,1 +1,33 @@
 #:kivy 2.3.0
+
+<MainMenu>:
+    canvas.before:
+        Rectangle:
+            pos: self.pos
+            size: self.size
+            source: 'Q.jpg'
+    BoxLayout:
+        orientation: 'vertical'
+        Label:
+            text: "[size=50]Questions![/size]"
+            markup: True
+            halign: 'center'
+            valign: 'top'
+        Button:
+            size_hint: 0.5, 0.3
+            text: "Go to InGame"
+            on_release: root.manager.current = "InGame"
+
+<InGame>:
+    canvas.before:
+        Rectangle:
+            pos:self.pos
+            size: self.size
+            source: 'S.png'
+    BoxLayout:
+        orientation: 'vertical'
+        Label:
+            text: "In Game Screen"
+        Button:
+            text: "Back to Menu"
+            on_release: root.manager.current = "Menu"
