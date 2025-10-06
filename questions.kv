@@ -2,21 +2,30 @@
 
 <MainMenu>:
     canvas.before:
+        Color:
+            rgba: 1, 0.9, 0.93, 1
         Rectangle:
             pos: self.pos
             size: self.size
+    FloatLayout:
+        Image:
             source: 'Q.jpg'
-    BoxLayout:
-        orientation: 'vertical'
-        Label:
-            text: "[size=50]Questions![/size]"
-            markup: True
-            halign: 'center'
-            valign: 'top'
-        Button:
-            size_hint: 0.5, 0.3
-            text: "Go to InGame"
-            on_release: root.manager.current = "InGame"
+            allow_stretch: True
+            keep_ratio: True
+            size_hint: 1, 1
+            pos_hint: {"x": 0, "y": 0}
+        BoxLayout:
+            orientation: 'vertical'
+            Label:
+                text: "[size=50]Guess the Liar![/size]"
+                font_name: "QuestionsApp\Catways.ttf"
+                markup: True
+                halign: 'center'
+                valign: 'top'
+            Button:
+                size_hint: 0.5, 0.3
+                text: "Go to InGame"
+                on_release: root.manager.current = "InGame"
 
 <InGame>:
     canvas.before:

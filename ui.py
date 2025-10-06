@@ -15,6 +15,9 @@ class MainMenu(Screen):
 class InGame(Screen):
     pass
 
+class Rules(Screen):
+    pass
+
 
 #App Bulid
 class QuestionsApp(App):
@@ -22,6 +25,7 @@ class QuestionsApp(App):
         sm = SM()
         sm.add_widget(MainMenu(name="Menu"))
         sm.add_widget(InGame(name="InGame"))
+        sm.add_widget(Rules(name="HowTo"))
         sm.current = "Menu"
         return sm
 
