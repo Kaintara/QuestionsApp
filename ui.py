@@ -1,31 +1,29 @@
-from kivy.app import App
-from kivy.uix.screenmanager import ScreenManager, Screen
-from kivy.uix.button import Button
-from kivy.utils import get_color_from_hex
-from kivy.lang.builder import Builder
-from kivy.graphics import Color, RoundedRectangle
+from kivymd.app import MDApp
+from kivymd.uix.screenmanager import MDScreenManager
+from kivymd.uix.screen import MDScreen
+from kivymd.uix.button import MDRaisedButton
 
 #Screens
-class SM(ScreenManager):
+class SM(MDScreenManager):
     pass
 
-class MainMenu(Screen):
+class MainMenu(MDScreen):
     pass
 
-class InGame(Screen):
+class InGame(MDScreen):
     pass
 
-class Rules(Screen):
+class Rules(MDScreen):
     pass
 
 
 #App Bulid
-class QuestionsApp(App):
+class QuestionsApp(MDApp):
     def build(self):
         sm = SM()
         sm.add_widget(MainMenu(name="Menu"))
         sm.add_widget(InGame(name="InGame"))
-        sm.add_widget(Rules(name="HowTo"))
+        sm.add_widget(Rules(name="Rules"))
         sm.current = "Menu"
         return sm
 
