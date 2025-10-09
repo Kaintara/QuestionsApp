@@ -21,7 +21,8 @@
             pos_hint: {"center_x": 0.5, "center_y": 0.65}
             MDWidget:
                 size_hint_y: 0.3
-            MDFillRoundFlatButton:
+            MDButton:
+                style: "tonal"
                 md_bg_color: 1, 0.5, 0.6, 0.5
                 size_hint: 0.25, 0.025
                 text: "New Game"
@@ -31,7 +32,8 @@
                 radius: [25, 25, 25, 25]
             MDWidget:
                 size_hint_y: 0.025
-            MDFillRoundFlatButton:
+            MDButton:
+                style: "tonal"
                 md_bg_color: 1, 0.5, 0.6, 0.5
                 size_hint: 0.25, 0.025
                 text: "How to Play"
@@ -49,8 +51,14 @@
     MDBoxLayout:
         orientation: 'vertical'
         Label:
-            text: "In Game Screen"
-        MDRaisedButton:
+            text: "To start a new game - enter the amount of players!"
+        MDTextField:
+            mode: "filled"
+            icon_right: "account-multiple"
+            MDTextFieldHintText:
+                text: "At least 3"
+        MDButton:
+            style: "elevated"
             text: "Back to Menu"
             on_release: root.manager.current = "Menu"
 
@@ -61,13 +69,6 @@
             size: self.size
             source: 'S.png'
     MDFloatLayout:
-        MDIconButton:
-            icon:"arrow-left"
-            icon_size: "36sp"
-            pos_hint: {"x": 0.02, "top": 0.98}
-            theme_icon_color: "Custom"
-            icon_color: 1, 0.5, 0.6, 1 
-            on_release: root.manager.current = "Menu"
         MDScrollView:
             do_scroll_x: False
             do_scroll_y: True
@@ -97,11 +98,11 @@
                     text_size: self.width, None
                     size_hint_y: None
                     height: self.texture_size[1]
-                    font_style: "Body1"
+                    font_style: "Body"
                     shorten: False
                     font_name: "QuestionsApp\Catways.ttf"
                 MDLabel:
-                    text:"[b]1. Pick your players[/b]\nThe main player (that’s you, the phone holder) starts by choosing how many people will play. You can type in everyone’s names or just roll with the defaults — Player 1, Player 2, and so on.\n\n"
+                    text:"[b]1. Pick your players[/b]\nThe main player (that’s you, the phone holder) starts by choosing how many people will play. You can type in everyone’s names or just roll with the defaults - Player 1, Player 2, and so on.\n\n"
                     halign: "center"
                     valign: "top"
                     markup: True
@@ -110,7 +111,7 @@
                     text_size: self.width, None
                     size_hint_y: None
                     height: self.texture_size[1]
-                    font_style: "Body1"
+                    font_style: "Body"
                     shorten: False
                     font_name: "QuestionsApp\Catways.ttf"
                 MDLabel:
@@ -123,11 +124,11 @@
                     text_size: self.width, None
                     size_hint_y: None
                     height: self.texture_size[1]
-                    font_style: "Body1"
+                    font_style: "Body"
                     shorten: False
                     font_name: "QuestionsApp\Catways.ttf"
                 MDLabel:
-                    text:"[b]3. Answer your question[/b]\nEach player gets their turn to read and answer a question on the device.\nThere’s a catch though — one player will secretly get a [i]different[/i] question! \nThe player with the different question, won't know they recieved it."
+                    text:"[b]3. Answer your question[/b]\nEach player gets their turn to read and answer a question on the device.\nThere’s a catch though - one player will secretly get a [i]different[/i] question! \nThe player with the different question, won't know they recieved it."
                     halign: "center"
                     valign: "top"
                     markup: True
@@ -136,7 +137,7 @@
                     text_size: self.width, None
                     size_hint_y: None
                     height: self.texture_size[1]
-                    font_style: "Body1"
+                    font_style: "Body"
                     shorten: False
                     font_name: "QuestionsApp\Catways.ttf"
                 MDLabel:
@@ -149,7 +150,7 @@
                     text_size: self.width, None
                     size_hint_y: None
                     height: self.texture_size[1]
-                    font_style: "Body1"
+                    font_style: "Body"
                     shorten: False
                     font_name: "QuestionsApp\Catways.ttf"
                 MDLabel:
@@ -162,11 +163,11 @@
                     text_size: self.width, None
                     size_hint_y: None
                     height: self.texture_size[1]
-                    font_style: "Body1"
+                    font_style: "Body"
                     shorten: False
                     font_name: "QuestionsApp\Catways.ttf"
                 MDLabel:
-                    text:"[b]]6. Scoring[/b]\nIf the liar fools everyone — they score [b]3 points![/b]\nPtherwise, everyone else gets 1 point.\n"
+                    text:"[b]6. Scoring[/b]\nIf the liar fools everyone - they score [b]3 points![/b]\nOtherwise, everyone else gets 1 point.\n"
                     halign: "center"
                     valign: "top"
                     markup: True
@@ -175,6 +176,22 @@
                     text_size: self.width, None
                     size_hint_y: None
                     height: self.texture_size[1]
-                    font_style: "Body1"
+                    font_style: "Body"
                     shorten: False
                     font_name: "QuestionsApp\Catways.ttf"
+                MDButton:
+                    style: "elevated"
+                    md_bg_color: 1, 0.5, 0.6, 0.5
+                    size_hint: 0.25, 0.025
+                    text: "Back to Menu!"
+                    on_release: root.manager.current = "Menu"
+                    pos_hint: {"center_x":0.5, "top": 0.3}
+                    font_name: "QuestionsApp\Catways.ttf"
+                    radius: [25, 25, 25, 25]
+        MDIconButton:
+            icon:"arrow-left"
+            icon_size: "36sp"
+            pos_hint: {"x": 0.02, "top": 0.98}
+            theme_icon_color: "Custom"
+            icon_color: 1, 0.5, 0.6, 1 
+            on_release: root.manager.current = "Menu"
