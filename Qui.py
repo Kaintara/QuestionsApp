@@ -65,6 +65,9 @@ class QuestionsApp(MDApp):
     def print1(self,text):
         print(text)
 
+    def start(self):
+        pass
+
 #Running App
 if __name__ == "__main__":
     QuestionsApp().run()
