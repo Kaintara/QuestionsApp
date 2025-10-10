@@ -62,8 +62,8 @@ class QuestionsApp(MDApp):
         sm.current = "Menu"
         return sm
     
-    def switch_theme(self):
-        pass
+    def print1(self,text):
+        print(text)
 
 #Running App
 if __name__ == "__main__":
