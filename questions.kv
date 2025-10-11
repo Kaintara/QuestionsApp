@@ -57,6 +57,7 @@
         FitImage:
             source: 'S.png'
         MDLabel:
+            id: GameTitle
             width: root.width
             height: root.height*0.3
             text: "Enter the Amount of Players!"
@@ -75,6 +76,7 @@
             MDTextFieldHintText:
                 text: "3-10 Players"
         MDButton:
+            id: StartBtn
             style: "tonal"
             pos_hint: {"top":0.3, "center_x":0.5}
             on_release: app.start()
@@ -82,6 +84,18 @@
                 text: "Start!"
                 font_style: "cataway"
                 role: "small"  
+        MDButton:
+            id: SubmitBtn
+            size_hint: 0,0
+            style: "tonal"
+            pos_hint: {"top":0.3, "center_x":0.5}
+            on_release: app.start()
+            opacity: 0
+            disabled: True
+            MDButtonText:
+                text: "Submit"
+                font_style: "cataway"
+                role: "small"
         MDButton:
             style: "elevated"
             pos_hint: {"top":0.1, "center_x":0.5}

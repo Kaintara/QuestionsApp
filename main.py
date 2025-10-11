@@ -67,6 +67,18 @@ class QuestionsApp(MDApp):
         anim = Animation(pos_hint={"center_x": 0.48}, duration=0.05) + Animation(pos_hint={"center_x": 0.52}, duration=0.05) + Animation(pos_hint={"center_x": 0.48}, duration=0.05) + Animation(pos_hint={"center_x": 0.52}, duration=0.05)
         anim += Animation(pos_hint={"center_x": 0.5}, duration=0.05)
         anim.start(widget)
+
+    def get_widget(self, widget, screen):
+        return self.root.get_screen(screen).ids[widget]
+
+    def hide(self,widget):
+        widget.size_hint = (0,0)
+        widget.opacity = 0
+        widget.disabled = True
+    
+    def show(self,widget):
+        widget.opacity = 1
+        widget.disabled = False
         
 
     def start(self):
@@ -75,9 +87,15 @@ class QuestionsApp(MDApp):
             game.num_of_players = int(num.text)
             if game.num_of_players < 3:
                 num.error = True
-                num.hint_text = "Must be a number greater than 3!"
                 self.shake_animation(num)
+                return
+            
             game.set_up()
+            start = self.get_widget('StartBtn','InGame')
+            submit = self.get_widget('SubmitBtn','InGame')
+            self.hide(start)
+            self.show(submit)
+
         else:
             num.error = True
             num.hint_text = "Must be a number greater than 3!"
