@@ -3,7 +3,7 @@ from kivymd.uix.screenmanager import MDScreenManager
 from kivymd.uix.screen import MDScreen
 from kivy.core.text import LabelBase
 from kivy.metrics import sp
-from kivymd.uix.button import MDButton
+from kivy.animation import Animation
 from game import game
 
 #Screens
@@ -63,14 +63,25 @@ class QuestionsApp(MDApp):
         sm.current = "Menu"
         return sm
     
-    def print1(self,text):
-        print(text)
+    def shake_animation(self, widget):
+        anim = Animation(pos_hint={"center_x": 0.48}, duration=0.05) + Animation(pos_hint={"center_x": 0.52}, duration=0.05) + Animation(pos_hint={"center_x": 0.48}, duration=0.05) + Animation(pos_hint={"center_x": 0.52}, duration=0.05)
+        anim += Animation(pos_hint={"center_x": 0.5}, duration=0.05)
+        anim.start(widget)
+        
 
     def start(self):
-        num = self.root.get_screen('InGame').ids.Input.text
-        if num.isnumeric():
-            game.num_of_players = int(num)
+        num = self.root.get_screen('InGame').ids.Input
+        if num.text.isnumeric():
+            game.num_of_players = int(num.text)
+            if game.num_of_players < 3:
+                num.error = True
+                num.hint_text = "Must be a number greater than 3!"
+                self.shake_animation(num)
             game.set_up()
+        else:
+            num.error = True
+            num.hint_text = "Must be a number greater than 3!"
+            self.shake_animation(num)
 
 #Running App
 if __name__ == "__main__":
