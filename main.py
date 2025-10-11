@@ -87,6 +87,11 @@ class QuestionsApp(MDApp):
         widget.opacity = 1
         widget.disabled = False
 
+    def game_start(self):
+        game.set_up()
+        game.Qsort()
+        print(game.playersQ)
+
     def remove(self, widget):
         play = self.get_widget('Players','InGame')
         game.players.remove(widget.children[1].text)
@@ -111,14 +116,14 @@ class QuestionsApp(MDApp):
         if len(game.players) < game.num_of_players:
             self.player_input()
         else:
-            print("Game Ready!")
+            self.game_start()
         
 
     def player_input(self):
         play = self.get_widget('Players','InGame')
         names = MDTextField(
             text = f"Player {len(game.players)+1}",
-            pos_hint= {"top":0.3,"center_x":0.5},
+            pos_hint= {"center_y":0.5,"center_x":0.5},
             mode = "filled",)
         namehint = MDTextFieldHintText(text=f"Player {len(game.players)+1} name")
         names.add_widget(namehint)
