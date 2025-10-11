@@ -74,6 +74,7 @@
             mode: "filled"
             icon_right: "account-multiple"
             MDTextFieldHintText:
+                id: error
                 text: "3-10 Players"
         MDButton:
             id: StartBtn
@@ -96,6 +97,14 @@
                 text: "Submit"
                 font_style: "cataway"
                 role: "small"
+        MDBoxLayout:
+            id: Players
+            orientation: 'vertical'
+            pos_hint: {"center_x": 0.5, "top": 0.6}
+            size_hint: None, None
+            width: root.width * 0.5
+            spacing: "10dp"
+
         MDButton:
             style: "elevated"
             pos_hint: {"top":0.1, "center_x":0.5}
@@ -104,6 +113,13 @@
                 text: "Back to Menu"
                 font_style: "cataway"
                 role: "small"
+        MDIconButton:
+            icon:"arrow-left"
+            icon_size: "36sp"
+            pos_hint: {"x": 0.02, "top": 0.98}
+            theme_icon_color: "Custom"
+            icon_color: 1, 0.5, 0.6, 1 
+            on_release: root.manager.current = "Menu"
             
 
 <Rules>:

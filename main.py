@@ -5,6 +5,11 @@ from kivy.core.text import LabelBase
 from kivy.metrics import sp
 from kivy.animation import Animation
 from game import game
+from kivymd.uix.boxlayout import MDBoxLayout
+from kivymd.uix.button import MDIconButton
+from kivymd.uix.textfield import MDTextField
+from kivymd.uix.textfield import MDTextFieldHintText
+from kivymd.uix.label import MDLabel
 
 #Screens
 class SM(MDScreenManager):
@@ -22,6 +27,8 @@ class Rules(MDScreen):
 class Settings(MDScreen):
     pass
 
+class Players(MDBoxLayout):
+    pass
 
 #App Bulid
 class QuestionsApp(MDApp):
@@ -79,26 +86,71 @@ class QuestionsApp(MDApp):
     def show(self,widget):
         widget.opacity = 1
         widget.disabled = False
+
+    def remove(self, widget):
+        play = self.get_widget('Players','InGame')
+        game.players.remove(widget.children[1].text)
+        play.remove_widget(widget)
+        self.player_input()
+
+    def on_enter(self,instance):
+        play = self.get_widget('Players','InGame')
+        names = instance.text.strip()
+        game.players.append(names)
+        if not names:
+            return
+        print(game.players)
+        entry_box = MDBoxLayout(size_hint_y=None, height="40dp")
+        label = MDLabel(text=names, halign="center")
+        removebtn = MDIconButton(icon="close",on_release=lambda x: self.remove(entry_box))
+        entry_box.add_widget(label)
+        entry_box.add_widget(removebtn)
+        play.add_widget(entry_box, index=0)
+        play.remove_widget(instance)
+
+        if len(game.players) < game.num_of_players:
+            self.player_input()
+        else:
+            print("Game Ready!")
         
+
+    def player_input(self):
+        play = self.get_widget('Players','InGame')
+        names = MDTextField(
+            text = f"Player {len(game.players)+1}",
+            pos_hint= {"top":0.3,"center_x":0.5},
+            mode = "filled",)
+        namehint = MDTextFieldHintText(text=f"Player {len(game.players)+1} name")
+        names.add_widget(namehint)
+        names.bind(on_text_validate=self.on_enter)
+        play.add_widget(names, index=0)
+
 
     def start(self):
         num = self.root.get_screen('InGame').ids.Input
+        err = self.get_widget('error','InGame')
         if num.text.isnumeric():
             game.num_of_players = int(num.text)
             if game.num_of_players < 3:
                 num.error = True
+                err.text = "Must be a number greater than 3!"
                 self.shake_animation(num)
                 return
-            
-            game.set_up()
             start = self.get_widget('StartBtn','InGame')
-            submit = self.get_widget('SubmitBtn','InGame')
             self.hide(start)
-            self.show(submit)
+            til = self.get_widget('GameTitle','InGame')
+            til.text = "Enter each player's name!"
+            num.pos_hint = {"top":0.3, "center_x":0.5}
+            self.hide(num)
+            play = self.get_widget('Players','InGame')
+            play.clear_widgets()
+            game.players = []
+            self.player_input()
+                
 
         else:
             num.error = True
-            num.hint_text = "Must be a number greater than 3!"
+            err.text = "Must be a number greater than 3!"
             self.shake_animation(num)
 
 #Running App
