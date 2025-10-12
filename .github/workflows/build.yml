@@ -1,0 +1,67 @@
+name: Build APK
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    env:
+      ANDROID_API: 33
+      ANDROID_BUILD_TOOLS: 33.0.2
+      ANDROID_NDK: 25b
+      KIVYMD_VERSION: 1.1.1
+      KIVY_VERSION: 2.3.0
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v3
+
+    - name: Install system dependencies
+      run: |
+        sudo apt update
+        sudo apt install -y python3-pip python3-venv git zip unzip openjdk-11-jdk wget curl
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+
+    - name: Upgrade pip and install Buildozer
+      run: |
+        python -m pip install --upgrade pip setuptools wheel
+        pip install cython==0.29.36 buildozer
+
+    - name: Install Kivy dependencies
+      run: |
+        pip install kivy==${{ env.KIVY_VERSION }} kivymd==${{ env.KIVYMD_VERSION }} pillow
+
+    - name: Install Android SDK, NDK & Tools
+      run: |
+        mkdir -p $HOME/Android/Sdk
+        curl -o sdk-tools.zip https://dl.google.com/android/repository/commandlinetools-linux-9477386_latest.zip
+        unzip sdk-tools.zip -d $HOME/Android/Sdk/cmdline-tools
+        mkdir -p $HOME/Android/Sdk/cmdline-tools/latest
+        mv $HOME/Android/Sdk/cmdline-tools/cmdline-tools/* $HOME/Android/Sdk/cmdline-tools/latest/
+        yes | $HOME/Android/Sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=$HOME/Android/Sdk "platform-tools" "platforms;android-${{ env.ANDROID_API }}" "build-tools;${{ env.ANDROID_BUILD_TOOLS }}" "ndk;${{ env.ANDROID_NDK }}" "cmake;3.22.1"
+
+    - name: Set environment variables
+      run: |
+        echo "ANDROIDSDK=$HOME/Android/Sdk" >> $GITHUB_ENV
+        echo "ANDROIDNDK=$HOME/Android/Sdk/ndk/${{ env.ANDROID_NDK }}" >> $GITHUB_ENV
+        echo "PATH=$HOME/Android/Sdk/platform-tools:$PATH" >> $GITHUB_ENV
+
+    - name: Build APK with Buildozer
+      run: |
+        buildozer android debug
+
+    - name: Upload APK
+      uses: actions/upload-artifact@v3
+      with:
+        name: MyApp-APK
+        path: bin/*.apk
