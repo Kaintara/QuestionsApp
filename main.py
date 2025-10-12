@@ -12,6 +12,9 @@ from kivymd.uix.textfield import MDTextFieldHintText
 from kivymd.uix.label import MDLabel
 from kivymd.uix.card import MDCard
 from kivymd.uix.fitimage import FitImage
+from kivy.uix.widget import Widget
+from kivy.graphics import Color, Rectangle
+
 
 #Screens
 class SM(MDScreenManager):
@@ -68,6 +71,12 @@ class TurnBtn(MDButton):
         )
         self.add_widget(self.label)
 
+class Overlay(Widget):
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        with self.canvas.before:
+            Color(0, 0, 0, 0.2) 
+            self.rect = Rectangle(pos=self.pos, size=self.size)
 
 #App Bulid
 class QuestionsApp(MDApp):
@@ -126,9 +135,11 @@ class QuestionsApp(MDApp):
         widget.disabled = False
 
     def voting(self):
-        pass
+        print(game.playerAns)
 
     def next_turn(self,instance):
+        if game.current_turn >= len(game.turn):
+            self.voting()
         x = game.turn[game.current_turn]
         color = game.colours[game.current_turn]
         anss = instance.text.strip()
@@ -138,27 +149,25 @@ class QuestionsApp(MDApp):
             "colour": color
         }
         )
-        self.current_turn += 1
-        by = self.get_widget('bye','GamePlay')
-        self.show(by)
-        if self.current_turn >= len(self.turns):
+        game.current_turn += 1
+        if game.current_turn >= len(game.turn):
             self.voting()
         else:
             self.turn_widgets()
 
-    def pressed(self,btn):
+    def pressed(self,btn,wid):
         x = game.turn[game.current_turn]
         games = self.get_widget('GamePY','GamePlay')
-        by = self.get_widget('bye','GamePlay')
-        self.hide(by)
+        self.hide(wid)
         self.hide(btn)
         nam = MDTextField(
-            text = f"{game.playersQ[x]}",
-            pos_hint= {"center_y":0.5,"center_x":0.5},
+            text = f"Enter Your Answer!",
+            pos_hint= {"center_y":0.45,"center_x":0.5},
             mode = "filled",)
+        nam.width = 0.5*(games.width)
         namehint = MDTextFieldHintText(text=f"{game.playersQ[x]}")
         nam.add_widget(namehint)
-        nam.bind(on_text_validate=self.next_turn())
+        nam.bind(on_text_validate=self.next_turn)
         games.add_widget(nam)
 
 
@@ -168,6 +177,7 @@ class QuestionsApp(MDApp):
         x = game.turn[game.current_turn]
         i = game.current_turn
         img = FitImage(source ='S.png')
+        wid = Overlay(size_hint=(10,10),pos=(0,0))
         cir = CircleLabel(text=f"{x[0]}",pos_hint={"center_x":0.5,"center_y":0.75})
         cir.theme_bg_color = "Custom"
         cir.md_bg_color = game.colours[i]
@@ -183,10 +193,13 @@ class QuestionsApp(MDApp):
         btn = TurnBtn(text=f"I am {x}!")
         btn.theme_bg_color = "Custom"
         btn.md_bg_color = game.colours[i]
-        btn.bind(on_release=lambda *_: self.pressed(btn))
+        btn.bind(on_release=lambda *_: self.pressed(btn,wid))
+        games.add_widget(img)
+        games.add_widget(wid)
         games.add_widget(cir)
         games.add_widget(names)
         games.add_widget(btn)
+        
 
     def game_start(self):
         games = self.get_widget('GamePY','GamePlay')
