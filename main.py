@@ -10,6 +10,7 @@ from kivymd.uix.button import MDIconButton
 from kivymd.uix.textfield import MDTextField
 from kivymd.uix.textfield import MDTextFieldHintText
 from kivymd.uix.label import MDLabel
+from kivymd.uix.card import MDCard
 
 #Screens
 class SM(MDScreenManager):
@@ -24,16 +25,34 @@ class InGame(MDScreen):
 class Rules(MDScreen):
     pass
 
-class Settings(MDScreen):
+class GamePlay(MDScreen):
     pass
 
 class Players(MDBoxLayout):
     pass
 
+class CircleLabel(MDCard):
+    def __init__(self, text="", **kwargs):
+        super().__init__(**kwargs)
+        self.size_hint = (None, None)
+        self.size = (150, 150)
+        self.radius = [75,]
+
+        self.label = MDLabel(
+            text=text,
+            halign="center",
+            valign="center",
+            size_hint=(None, None),
+            size=self.size,
+            pos=self.pos, 
+            font_style = "cataway",
+        )
+
+        self.add_widget(self.label)
+
 #App Bulid
 class QuestionsApp(MDApp):
     def build(self):
-
 
         self.theme_cls.theme_style = "Light"
         self.theme_cls.primary_palette = "Pink"
@@ -66,7 +85,7 @@ class QuestionsApp(MDApp):
         sm.add_widget(MainMenu(name="Menu"))
         sm.add_widget(InGame(name="InGame"))
         sm.add_widget(Rules(name="Rules"))
-        sm.add_widget(Settings(name="Settings"))
+        sm.add_widget(GamePlay(name="GamePlay"))
         sm.current = "Menu"
         return sm
     
@@ -87,10 +106,31 @@ class QuestionsApp(MDApp):
         widget.opacity = 1
         widget.disabled = False
 
+    def turn_widgets(self, x, i):
+        
+
     def game_start(self):
-        game.set_up()
+        games = self.get_widget('GamePY','GamePlay')
+        turns = game.set_up()
         game.Qsort()
         print(game.playersQ)
+        self.root.current = "GamePlay"
+        for i,x in enumerate(turns):
+            cir = CircleLabel(text=f"{x[0]}",pos_hint={"center_x":0.5,"top":0.8})
+            cir.theme_bg_color = "Custom"
+            cir.md_bg_color = game.colours[i]
+            names = MDLabel(text=f"{x}",
+                        font_style= "cataway",  
+                        pos_hint={"center_x":0.5,"center_y": 0.5},
+                        size_hint=(None, None))
+            games.add_widget(cir)
+            games.add_widget(names)
+            self.turn()
+            #games.remove_widget()
+            
+    def turn(self):
+        print("lol")
+
 
     def remove(self, widget):
         play = self.get_widget('Players','InGame')

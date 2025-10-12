@@ -5,7 +5,13 @@ class Game:
         game.num_of_players = 0
         game.players = []
         game.scores = {}
-        game.turn = []
+        game.colours = [
+    (1.0, 0.8, 0.8, 1), (0.8, 1.0, 0.8, 1), (0.8, 0.8, 1.0, 1),
+    (1.0, 1.0, 0.8, 1), (1.0, 0.8, 1.0, 1), (0.8, 1.0, 1.0, 1),
+    (1.0, 0.9, 0.8, 1), (0.9, 0.8, 1.0, 1), (0.8, 1.0, 0.9, 1),
+    (1.0, 0.85, 0.85, 1)
+]
+
         game.questions = [
     # 1. Animals - Strengths/Weaknesses
     [
@@ -140,12 +146,14 @@ class Game:
     ]
     ]
         game.playersQ = {}
+        game.playerAns = {}
 
     def set_up(self):
         for x in self.players:
             self.scores[x] = 0
         turn_order = game.players[:]
         random.shuffle(turn_order)
+        return turn_order
         
     
     def Qsort(self):

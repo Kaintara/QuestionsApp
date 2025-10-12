@@ -120,6 +120,35 @@
             theme_icon_color: "Custom"
             icon_color: 1, 0.5, 0.6, 1 
             on_release: root.manager.current = "Menu"
+
+<GamePlay>:
+    MDFloatLayout:
+        id: GamePY
+        FitImage:
+            source: 'S.png'
+        Widget:
+            canvas.before:
+                Color:
+                    rgba: 0, 0, 0, 0.2
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+        MDButton:
+            style: "elevated"
+            pos_hint: {"top":0.1, "center_x":0.5}
+            on_release: root.manager.current = "Menu"
+            MDButtonText:
+                text: "Back to Menu"
+                font_style: "cataway"
+                role: "small"
+        MDIconButton:
+            icon:"arrow-left"
+            icon_size: "36sp"
+            pos_hint: {"x": 0.02, "top": 0.98}
+            theme_icon_color: "Custom"
+            icon_color: 1, 0.5, 0.6, 1 
+            on_release: root.manager.current = "Menu"
+            
             
 
 <Rules>:
