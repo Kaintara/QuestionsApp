@@ -146,14 +146,16 @@ class Game:
     ]
     ]
         game.playersQ = {}
-        game.playerAns = {}
+        game.playerAns = []
+        game.current_turn = 0
+        game.turn = []
 
     def set_up(self):
         for x in self.players:
             self.scores[x] = 0
         turn_order = game.players[:]
         random.shuffle(turn_order)
-        return turn_order
+        self.turn = turn_order
         
     
     def Qsort(self):

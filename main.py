@@ -6,11 +6,12 @@ from kivy.metrics import sp
 from kivy.animation import Animation
 from game import game
 from kivymd.uix.boxlayout import MDBoxLayout
-from kivymd.uix.button import MDIconButton
+from kivymd.uix.button import MDIconButton, MDButton, MDButtonText
 from kivymd.uix.textfield import MDTextField
 from kivymd.uix.textfield import MDTextFieldHintText
 from kivymd.uix.label import MDLabel
 from kivymd.uix.card import MDCard
+from kivymd.uix.fitimage import FitImage
 
 #Screens
 class SM(MDScreenManager):
@@ -49,6 +50,24 @@ class CircleLabel(MDCard):
         )
 
         self.add_widget(self.label)
+
+class TurnBtn(MDButton):
+    def __init__(self,text="", **kwargs):
+        super().__init__(**kwargs)
+        self.style ="tonal"
+        self.size_hint = (None, None)
+        self.size = (200, 50)
+        #self.on_release= lambda x: self.remove()
+        self.pos_hint= {"center_x":0.5,"top":0.3}
+        self.elevation= 0
+        self.radius= [25, 25, 25, 25]
+        self.label = MDButtonText(
+            text=text,
+            font_style = "cataway",
+            role="small",
+        )
+        self.add_widget(self.label)
+
 
 #App Bulid
 class QuestionsApp(MDApp):
@@ -98,7 +117,7 @@ class QuestionsApp(MDApp):
         return self.root.get_screen(screen).ids[widget]
 
     def hide(self,widget):
-        widget.size_hint = (0,0)
+        widget.size_hint = 0,0
         widget.opacity = 0
         widget.disabled = True
     
@@ -106,31 +125,78 @@ class QuestionsApp(MDApp):
         widget.opacity = 1
         widget.disabled = False
 
-    def turn_widgets(self, x, i):
-        
+    def voting(self):
+        pass
+
+    def next_turn(self,instance):
+        x = game.turn[game.current_turn]
+        color = game.colours[game.current_turn]
+        anss = instance.text.strip()
+        game.playerAns.append({
+            "name":x,
+            "ans": anss,
+            "colour": color
+        }
+        )
+        self.current_turn += 1
+        by = self.get_widget('bye','GamePlay')
+        self.show(by)
+        if self.current_turn >= len(self.turns):
+            self.voting()
+        else:
+            self.turn_widgets()
+
+    def pressed(self,btn):
+        x = game.turn[game.current_turn]
+        games = self.get_widget('GamePY','GamePlay')
+        by = self.get_widget('bye','GamePlay')
+        self.hide(by)
+        self.hide(btn)
+        nam = MDTextField(
+            text = f"{game.playersQ[x]}",
+            pos_hint= {"center_y":0.5,"center_x":0.5},
+            mode = "filled",)
+        namehint = MDTextFieldHintText(text=f"{game.playersQ[x]}")
+        nam.add_widget(namehint)
+        nam.bind(on_text_validate=self.next_turn())
+        games.add_widget(nam)
+
+
+    def turn_widgets(self):
+        games = self.get_widget('GamePY','GamePlay')
+        games.clear_widgets()
+        x = game.turn[game.current_turn]
+        i = game.current_turn
+        img = FitImage(source ='S.png')
+        cir = CircleLabel(text=f"{x[0]}",pos_hint={"center_x":0.5,"center_y":0.75})
+        cir.theme_bg_color = "Custom"
+        cir.md_bg_color = game.colours[i]
+        names = MDLabel(
+        text=f"{x}",
+        font_style="cataway",
+        halign="center",
+        valign="middle",
+        size_hint=(None,None),
+        pos_hint={"center_x": 0.5, "center_y": 0.55})
+        names.text_size = (None, None)
+        names.size = (250, 50)
+        btn = TurnBtn(text=f"I am {x}!")
+        btn.theme_bg_color = "Custom"
+        btn.md_bg_color = game.colours[i]
+        btn.bind(on_release=lambda *_: self.pressed(btn))
+        games.add_widget(cir)
+        games.add_widget(names)
+        games.add_widget(btn)
 
     def game_start(self):
         games = self.get_widget('GamePY','GamePlay')
-        turns = game.set_up()
+        game.current_turn = 0
+        game.turn = []
+        game.set_up()
         game.Qsort()
         print(game.playersQ)
         self.root.current = "GamePlay"
-        for i,x in enumerate(turns):
-            cir = CircleLabel(text=f"{x[0]}",pos_hint={"center_x":0.5,"top":0.8})
-            cir.theme_bg_color = "Custom"
-            cir.md_bg_color = game.colours[i]
-            names = MDLabel(text=f"{x}",
-                        font_style= "cataway",  
-                        pos_hint={"center_x":0.5,"center_y": 0.5},
-                        size_hint=(None, None))
-            games.add_widget(cir)
-            games.add_widget(names)
-            self.turn()
-            #games.remove_widget()
-            
-    def turn(self):
-        print("lol")
-
+        self.turn_widgets()
 
     def remove(self, widget):
         play = self.get_widget('Players','InGame')
