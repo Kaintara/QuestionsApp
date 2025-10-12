@@ -14,7 +14,18 @@ from kivymd.uix.card import MDCard
 from kivymd.uix.fitimage import FitImage
 from kivy.uix.widget import Widget
 from kivy.graphics import Color, Rectangle
+import sys, os
+from kivy.core.window import Window
 
+
+def resource_path(relative_path):
+    try:
+        base_path = sys._MEIPASS
+    except Exception:
+        base_path = os.path.abspath(".")
+    return os.path.join(base_path, relative_path)
+
+Window.set_icon(resource_path("my-icon.png"))
 
 #Screens
 class SM(MDScreenManager):
@@ -88,7 +99,7 @@ class QuestionsApp(MDApp):
 
         LabelBase.register(
             name="cataway",
-            fn_regular="QuestionsApp\Catways.ttf",
+            fn_regular=resource_path("Catways.ttf"),
         )
 
         self.theme_cls.font_styles["cataway"] = {
@@ -137,7 +148,7 @@ class QuestionsApp(MDApp):
     def reveal_liar(self):
         games = self.get_widget('GamePY', 'GamePlay')
         games.clear_widgets()
-        img = FitImage(source ='S.png')
+        img = FitImage(source=resource_path('S.png'))
         games.add_widget(img)
         reveal = MDLabel(
         text=f"The Liar was....",
@@ -154,7 +165,7 @@ class QuestionsApp(MDApp):
         font_size = f"{sp(25)}",
         halign="center",
         valign="middle",
-        pos_hint={"center_x": 0.5, "center_y": 0.3})
+        pos_hint={"center_x": 0.5, "center_y": 0.4})
 
         x = game.playerAns[game.liar]
 
@@ -162,7 +173,7 @@ class QuestionsApp(MDApp):
             size_hint=(0.8, None),
             height=50,
             radius=[12.5],
-            pos_hint={"center_x": 0.5, "center_y": 0.5},
+            pos_hint={"center_x": 0.5, "center_y": 0.7},
             theme_bg_color="Custom",
             md_bg_color=x["colour"],
             elevation=4
@@ -211,7 +222,7 @@ class QuestionsApp(MDApp):
     def voting(self):
         games = self.get_widget('GamePY', 'GamePlay')
         games.clear_widgets()
-        img = FitImage(source ='S.png')
+        img = FitImage(source=resource_path('S.png'))
         games.add_widget(img)
         question_label = MDLabel(
         text=f"Question: {game.current_question}",
@@ -310,7 +321,7 @@ class QuestionsApp(MDApp):
         games.clear_widgets()
         x = game.turn[game.current_turn]
         i = game.current_turn
-        img = FitImage(source ='S.png')
+        img = FitImage(source=resource_path('S.png'))
         wid = Overlay(size_hint=(10,10),pos=(0,0))
         cir = CircleLabel(text=f"{x[0]}",pos_hint={"center_x":0.5,"center_y":0.75})
         cir.theme_bg_color = "Custom"
@@ -337,11 +348,16 @@ class QuestionsApp(MDApp):
 
     def game_start(self):
         games = self.get_widget('GamePY','GamePlay')
+        games.clear_widgets()
+        game.playerAns = []
+        game.turn = []
         game.current_turn = 0
+        game.liar = None
+        game.current_question = None
+        game.current_liarQ = None
         game.turn = []
         game.set_up()
         game.Qsort()
-        print(game.playersQ)
         self.root.current = "GamePlay"
         self.turn_widgets()
 
