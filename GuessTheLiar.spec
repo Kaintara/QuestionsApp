@@ -5,7 +5,7 @@ a = Analysis(
     ['main.py'],
     pathex=[],
     binaries=[],
-    datas=[('S.png', '.'), ('Catways.ttf', '.'),('my-icon.png','.')],
+    datas=[('S.png', '.'), ('Q.png', '.'), ('icon.png', '.'), ('Catways.ttf', '.'), ('questions.kv','.')],
     hiddenimports=['kivymd.icon_definitions', 'kivymd.icon_definitions.md_icons'],
     hookspath=[],
     hooksconfig={},
