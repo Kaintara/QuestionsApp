@@ -134,6 +134,80 @@ class QuestionsApp(MDApp):
         widget.opacity = 1
         widget.disabled = False
 
+    def reveal_liar(self):
+        games = self.get_widget('GamePY', 'GamePlay')
+        games.clear_widgets()
+        img = FitImage(source ='S.png')
+        games.add_widget(img)
+        reveal = MDLabel(
+        text=f"The Liar was....",
+        font_style="cataway",
+        theme_font_size = "Custom",
+        font_size = f"{sp(25)}",
+        halign="center",
+        valign="middle",
+        pos_hint={"center_x": 0.5, "center_y": 0.9})
+        question_label = MDLabel(
+        text=f"Liar's Question: {game.current_liarQ}",
+        font_style="cataway",
+        theme_font_size = "Custom",
+        font_size = f"{sp(25)}",
+        halign="center",
+        valign="middle",
+        pos_hint={"center_x": 0.5, "center_y": 0.3})
+
+        x = game.playerAns[game.liar]
+
+        card = MDCard(
+            size_hint=(0.8, None),
+            height=50,
+            radius=[12.5],
+            pos_hint={"center_x": 0.5, "center_y": 0.5},
+            theme_bg_color="Custom",
+            md_bg_color=x["colour"],
+            elevation=4
+        )
+
+        name_label = MDLabel(
+            text=x["name"],
+            font_style="cataway",
+            theme_font_size = "Custom",
+            font_size = f"{sp(20)}",
+            halign="left",
+            valign="center",
+            size_hint_x=0.4
+        )
+
+        answer_label = MDLabel(
+            text=x["ans"],
+            halign="right",
+            valign="center",
+            font_style="cataway",
+            theme_font_size = "Custom",
+            font_size = f"{sp(20)}",
+            role = "small"
+        )
+
+        again_btn = TurnBtn(text="Play Again?")
+        again_btn.pos_hint = {"center_x": 0.5, "center_y": 0.2}
+        again_btn.bind(on_release=lambda x: self.game_start())
+
+        quit_btn = TurnBtn(text="Quit")
+        quit_btn.pos_hint = {"center_x": 0.5, "center_y": 0.05}
+        quit_btn.bind(on_release=lambda x: self.stop())
+
+        card.add_widget(name_label)
+        card.add_widget(answer_label)
+        games.add_widget(card)
+        games.add_widget(question_label)
+        games.add_widget(reveal)
+        games.add_widget(again_btn)
+        games.add_widget(quit_btn)
+
+        
+
+
+
     def voting(self):
         games = self.get_widget('GamePY', 'GamePlay')
         games.clear_widgets()
@@ -146,7 +220,7 @@ class QuestionsApp(MDApp):
         font_size = f"{sp(25)}",
         halign="center",
         valign="middle",
-        pos_hint={"center_x": 0.5, "center_y": 0.1}
+        pos_hint={"center_x": 0.5, "center_y": 0.2}
     )
         
         y = 0.9
@@ -187,6 +261,10 @@ class QuestionsApp(MDApp):
             y -= 0.1
 
         games.add_widget(question_label)
+        reveal_btn = TurnBtn(text="Reveal Liar")
+        reveal_btn.pos_hint = {"center_x": 0.5, "center_y": 0.05}
+        reveal_btn.bind(on_release=lambda x: self.reveal_liar())
+        games.add_widget(reveal_btn)
 
                
 
@@ -198,6 +276,7 @@ class QuestionsApp(MDApp):
         x = game.turn[game.current_turn]
         color = game.colours[game.current_turn]
         anss = instance.text.strip()
+        l = game.liar
         game.playerAns.append({
             "name":x,
             "ans": anss,

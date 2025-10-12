@@ -149,7 +149,9 @@ class Game:
         game.playerAns = []
         game.current_turn = 0
         game.current_question = ''
+        game.current_liarQ = ''
         game.turn = []
+        game.liar = 0
 
     def set_up(self):
         for x in self.players:
@@ -161,6 +163,7 @@ class Game:
     
     def Qsort(self):
         liar = random.randint(0,game.num_of_players - 1)
+        game.liar = liar
         qtopic = random.randint(0,11)
         qglobal = random.randint(0,6)
         qliar = random.randint(0,6)
@@ -174,9 +177,10 @@ class Game:
         chaos = random.randint(0,100)
         if chaos == 1:
             game.current_question = self.questions[qtopic][qliar]
+            game.current_liarQ = self.questions[qtopic][qglobal]
         else:
             game.current_question = self.questions[qtopic][qglobal]
-
+            game.current_liarQ = self.questions[qtopic][qliar]
 
 
 
