@@ -135,7 +135,62 @@ class QuestionsApp(MDApp):
         widget.disabled = False
 
     def voting(self):
-        print(game.playerAns)
+        games = self.get_widget('GamePY', 'GamePlay')
+        games.clear_widgets()
+        img = FitImage(source ='S.png')
+        games.add_widget(img)
+        question_label = MDLabel(
+        text=f"Question: {game.current_question}",
+        font_style="cataway",
+        theme_font_size = "Custom",
+        font_size = f"{sp(25)}",
+        halign="center",
+        valign="middle",
+        pos_hint={"center_x": 0.5, "center_y": 0.1}
+    )
+        
+        y = 0.9
+        for x in game.playerAns:
+            card = MDCard(
+            size_hint=(0.8, None),
+            height=50,
+            radius=[12.5],
+            pos_hint={"center_x": 0.5, "center_y": y},
+            theme_bg_color="Custom",
+            md_bg_color=x["colour"],
+            elevation=4
+        )
+
+            name_label = MDLabel(
+                text=x["name"],
+                font_style="cataway",
+                theme_font_size = "Custom",
+                font_size = f"{sp(20)}",
+                halign="left",
+                valign="center",
+                size_hint_x=0.4
+            )
+
+            answer_label = MDLabel(
+                text=x["ans"],
+                halign="right",
+                valign="center",
+                font_style="cataway",
+                theme_font_size = "Custom",
+                font_size = f"{sp(20)}",
+                role = "small"
+            )
+
+            card.add_widget(name_label)
+            card.add_widget(answer_label)
+            games.add_widget(card)
+            y -= 0.1
+
+        games.add_widget(question_label)
+
+               
+
+
 
     def next_turn(self,instance):
         if game.current_turn >= len(game.turn):

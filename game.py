@@ -148,6 +148,7 @@ class Game:
         game.playersQ = {}
         game.playerAns = []
         game.current_turn = 0
+        game.current_question = ''
         game.turn = []
 
     def set_up(self):
@@ -170,6 +171,11 @@ class Game:
                 self.playersQ[x] = self.questions[qtopic][qliar]
             else:
                 self.playersQ[x] = self.questions[qtopic][qglobal]
+        chaos = random.randint(0,100)
+        if chaos == 1:
+            game.current_question = self.questions[qtopic][qliar]
+        else:
+            game.current_question = self.questions[qtopic][qglobal]
 
 
 
